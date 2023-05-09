@@ -5,6 +5,7 @@
 #include "TCanvas.h"
 #include "TPaveStats.h"
 #include "TPRegexp.h"
+#include "TStyle.h"
 
 #include <cassert>
 
@@ -109,6 +110,22 @@ private:
   {
     TH2F* obj = dynamic_cast<TH2F*>(o.object);
     assert(obj);
+      
+    float fR = obj->GetYaxis()->GetBinLowEdge(obj->GetNbinsY() + 1) * 1.1;
+    float fRatioX = 1.0, fRatioY = 1.0, fRatio;
+    if ( imgInfo.width > 0 && imgInfo.height > 0 ) {
+      fRatio  = ( (float)imgInfo.width ) / ( (float)imgInfo.height );
+      fRatioX = ( fRatio >= 1.0 ? fRatio : 1.0 );
+      fRatioY = ( fRatio >= 1.0 ? 1.0    : 1.0 / fRatio );
+    }
+      
+    auto fXL = -fR * fRatioX;
+    auto fXH =  fR * fRatioX;
+    auto fYL = -fR * fRatioY;
+    auto fYH =  fR * fRatioY;
+    
+    auto hFrame = gPad->DrawFrame(fXL, fYL, fXH, fYH);
+    hFrame->SetTitle(obj->GetTitle());
 
     c->SetGridx();
     c->SetGridy();
