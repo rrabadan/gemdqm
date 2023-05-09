@@ -23,7 +23,7 @@ public:
   
   virtual bool applies(const VisDQMObject &o, const VisDQMImgInfo &) override
   {
-    if ((o.name.find( "GEMTestBeam/" ) != std::string::npos))
+    if ((o.name.find( "ME0/" ) != std::string::npos))
       return true;
     return false;
   }

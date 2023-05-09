@@ -3,7 +3,7 @@
 FROM gitlab-registry.cern.ch/cms-cloud/cmssw-docker/cc7-cms
 
 COPY python /code/python
-COPY renderers /code/renderers
+COPY style /code/style
 COPY install.sh /code/install.sh
 COPY run.sh /code/run.sh
 

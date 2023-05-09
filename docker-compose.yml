@@ -21,7 +21,7 @@ services:
     network_mode: host
     
   processor:
-    image: "gitlab-registry.cern.ch/rrabadan/gemsw:d0a6bb5a"
+    image: "gitlab-registry.cern.ch/rrabadan/gemsw/me0stack:8e872f43"
     depends_on:
       - cvmfs
       - gui
@@ -44,5 +44,5 @@ services:
         bind:
           propagation: rslave
     working_dir: /home/cmsusr 
-    command: "bash processor/run-testbeam.sh"
+    command: "bash processor/setenv.sh"
     network_mode: host
