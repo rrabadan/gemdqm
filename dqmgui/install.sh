@@ -24,7 +24,7 @@ echo $PWD
 cat /code/python/workspaces-gem.py >> /code/deployment/dqmgui/workspaces-online.py
 cp -v /code/python/gemtestbeam-layouts.py /code/deployment/dqmgui/layouts
 
-cp -v /code/renderers/GEMTestBeamRenderPlugin.cc /code/deployment/dqmgui/style
+# cp -v /code/style/GEMTestBeamRenderPlugin.cc /code/deployment/dqmgui/style
 
 cd /code
 echo $PWD

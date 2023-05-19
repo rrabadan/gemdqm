@@ -10,7 +10,7 @@ Project structure
 ```
 .
 ├── dqmgui/
-├── README.md 
+├── processor/
 └── docker-compose.yaml
 ```
 
@@ -25,6 +25,6 @@ Project structure
 ## Adding compiled code to a light-weight container
 
 - [ ] [gemsw (QC8 and testbeam)](https://github.com/gem-sw/gemsw)
-- [_] image with compiled code
-    - gitlab-registry.cern.ch/rrabadan/gemsw:latest
+
+- [ ] [image with ME0 code](https://gitlab.cern.ch/rrabadan/gemsw/container_registry/16459)
 

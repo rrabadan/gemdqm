@@ -15,18 +15,21 @@ services:
   gui:
     #image: "gitlab-registry.cern.ch/cms-cloud/cmssw-docker/cc7-cvmfs"
     build: ./dqmgui
-    image: "gitlab-registry.cern.ch/rrabadan/gemdqm-dev/dqmgui:testbeam"
+    image: "gitlab-registry.cern.ch/rrabadan/gemdqm-dev/dqmgui:me0stack"
     stdin_open: true
     tty: true
     network_mode: host
     
   processor:
-    image: "gitlab-registry.cern.ch/rrabadan/gemsw/me0stack:8e872f43"
+    image: "gitlab-registry.cern.ch/rrabadan/gemsw/me0stack:ab9dbcf0"
+    user: "0"
     depends_on:
       - cvmfs
       - gui
     environment:
       - WDIR=/home/cmsusr
+      - DATA=/data
+      - CMSSW_RELEASE=CMSSW_12_1_0
     stdin_open: true
     tty: true
     volumes:
@@ -37,12 +40,12 @@ services:
           propagation: rslave
       - type: bind
         source: ./processor
-        target: /home/cmsusr/processor
+        target: /home/cmsusr/scripts
       - type: bind
         source: ./data
         target: /data
         bind:
           propagation: rslave
     working_dir: /home/cmsusr 
-    command: "bash processor/setenv.sh"
+    command: "bash scripts/setenv.sh"
     network_mode: host
