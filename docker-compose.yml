@@ -21,7 +21,7 @@ services:
     network_mode: host
     
   processor:
-    image: "gitlab-registry.cern.ch/rrabadan/gemsw/me0stack:ab9dbcf0"
+    image: "gitlab-registry.cern.ch/rrabadan/gemsw/me0stack:1dc5e4d3"
     user: "0"
     depends_on:
       - cvmfs
