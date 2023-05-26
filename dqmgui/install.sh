@@ -21,10 +21,11 @@ cd /code/deployment
 git reset --hard $VER
 echo $PWD
 
-cat /code/python/workspaces-gem.py >> /code/deployment/dqmgui/workspaces-online.py
+rm /code/deployment/dqmgui/workspaces-online.py
+cp -v /code/python/workspaces-online.py /code/deployment/dqmgui
 cp -v /code/python/gemtestbeam-layouts.py /code/deployment/dqmgui/layouts
 
-# cp -v /code/style/GEMTestBeamRenderPlugin.cc /code/deployment/dqmgui/style
+cp -v /code/style/GEMTestBeamRenderPlugin.cc /code/deployment/dqmgui/style
 
 cd /code
 echo $PWD
