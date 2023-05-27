@@ -15,19 +15,22 @@ fi
 
 echo $PWD
 
+mkdir /code/testGui
+cd /code/testGui
 git clone https://github.com/dmwm/deployment.git
 
-cd /code/deployment
+cd /code/testGui/deployment
 git reset --hard $VER
 echo $PWD
 
-rm /code/deployment/dqmgui/workspaces-online.py
-cp -v /code/python/workspaces-online.py /code/deployment/dqmgui
-cp -v /code/python/gemtestbeam-layouts.py /code/deployment/dqmgui/layouts
+rm /code/testGui/deployment/dqmgui/workspaces-online.py
+cp -v /code/python/workspaces-online.py /code/testGui/deployment/dqmgui
+cp -v /code/python/gemtestbeam-layouts.py /code/testGui/deployment/dqmgui/layouts
 
-cp -v /code/style/GEMTestBeamRenderPlugin.cc /code/deployment/dqmgui/style
+rm /code/testGui/deployment/dqmgui/style/*
+cp -v /code/style/GEMTestBeamRenderPlugin.cc /code/testGui/deployment/dqmgui/style
 
-cd /code
+cd /code/testGui
 echo $PWD
 
 $PWD/deployment/Deploy -A $ARCH -r "comp=comp" -R comp@$VER -t MYDEV -s "prep sw post" $PWD dqmgui/bare
