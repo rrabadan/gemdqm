@@ -21,15 +21,15 @@ services:
     network_mode: host
     
   processor:
-    image: "gitlab-registry.cern.ch/rrabadan/gemsw/me0stack:1dc5e4d3"
+    image: "gitlab-registry.cern.ch/rrabadan/gemsw/me0stack:${TAG}"
     user: "0"
     depends_on:
       - cvmfs
       - gui
     environment:
       - WDIR=/home/cmsusr
-      - DATA=/data
-      - CMSSW_RELEASE=CMSSW_12_1_0
+      - CMSSW_RELEASE=${CMSSW_RELEASE}
+      - DATA=${DATA}
     stdin_open: true
     tty: true
     volumes:
@@ -42,8 +42,8 @@ services:
         source: ./processor
         target: /home/cmsusr/scripts
       - type: bind
-        source: ./data
-        target: /data
+        source: ${SOURCE}
+        target: ${DATA}
         bind:
           propagation: rslave
     working_dir: /home/cmsusr 
