@@ -37,4 +37,4 @@ if [ ! "$RUN" ] || [ ! "$LABEL" ]; then
 fi
 
 setenv
-cmsRun gemsw/Validation/python/me0_dqm_client_cfg.py runNumber=$RUN runInputDir=$DATA streamLabel=$LABEL
+cmsRun gemsw/Validation/python/me0_dqm_client_cfg.py runNumber=$RUN streamLabel=$LABEL runInputDir=$RAWDATA updir=$DQMDATA 

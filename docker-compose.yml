@@ -16,8 +16,12 @@ services:
     #image: "gitlab-registry.cern.ch/cms-cloud/cmssw-docker/cc7-cvmfs"
     build: ./dqmgui
     image: "gitlab-registry.cern.ch/rrabadan/gemdqm-dev/dqmgui:me0stack"
+    environment:
+      - DQMDATA=${DQMDATA} 
     stdin_open: true
     tty: true
+    volumes:
+      - dqmdata:${DQMDATA}
     network_mode: host
     
   processor:
@@ -29,10 +33,12 @@ services:
     environment:
       - WDIR=/home/cmsusr
       - CMSSW_RELEASE=${CMSSW_RELEASE}
-      - DATA=${DATA}
+      - RAWDATA=${RAWDATA}
+      - DQMDATA=${DQMDATA}
     stdin_open: true
     tty: true
     volumes:
+      - dqmdata:${DQMDATA}
       - type: bind
         source: /shared-mounts/cvmfs
         target: /cvmfs
@@ -42,10 +48,14 @@ services:
         source: ./processor
         target: /home/cmsusr/scripts
       - type: bind
-        source: ${SOURCE}
-        target: ${DATA}
+        source: ${RAWDATAHOST}
+        target: ${RAWDATA}
         bind:
           propagation: rslave
     working_dir: /home/cmsusr 
     command: "bash scripts/setenv.sh"
     network_mode: host
+
+volumes:
+  dqmdata:
+    name: ${VOLUMENAME}
