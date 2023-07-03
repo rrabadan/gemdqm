@@ -1,7 +1,7 @@
 #! /bin/bash
 
 ARCH=slc7_amd64_gcc630
-VER=HG2302a
+VER=HG2305c
 
 if [ -z "$MY_UID" ]; then
     MY_UID=$(id -u cmsusr)
