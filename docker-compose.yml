@@ -22,6 +22,7 @@ services:
     tty: true
     volumes:
       - dqmdata:${DQMDATA}
+      - idxgui:/code/testGui/state 
     network_mode: host
     
   processor:
@@ -59,3 +60,5 @@ services:
 volumes:
   dqmdata:
     name: ${VOLUMENAME}
+  idxgui:
+    name: idxgui
