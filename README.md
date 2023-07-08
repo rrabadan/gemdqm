@@ -4,11 +4,11 @@ Development of GEM Local DQM.
 
 Based on CMSSW DQM and official DQM GUI 
     
-    - A docker image for the CMMSW histogram producer
-    
-    - one docker image for the DQM GUI
+- a docker image for the CMSSW histogram producer
 
-    - orchestration using docker compose
+- one docker image for the DQM GUI
+
+- orchestration using docker compose
 
 Project structure
 
@@ -37,19 +37,19 @@ Confuring and setting up the GEM DQM GUI as described in:
 
 ## Adding GEM-specific compiled code to a CMSSW light-weight container
 
-The GEM DQM specific (compiled) code can be added to the CMSSW light-weight images. This strategy allows to run the GEM DQM producers inmediately after starting the container.
+The GEM DQM specific (compiled) code can be added to the CMSSW light-weight images. This strategy allows to run the GEM DQM producers at starting of the container.
 
-We can accomplish this by adding an extra stage to a CI pipeline which builds a container image that includes all aspects of the environment needed to run the code.
+We can accomplish this by adding an extra stage to a CI pipeline which builds a container image that includes all requirements needed to run the code.
 
 Based on the code from the official GEM DPG repository
 
 - [ ] [gemsw (QC8 and testbeam)](https://github.com/gem-sw/gemsw)
 
-For now a private gitlab repository is used to push the GEM DQM-specific changes (e.g ME0stack) and running the CI pipeline for the image building and pushing to the dedicated container registry:
+For now a private gitlab repository is used to push the GEM DQM-specific changes (e.g ME0stack, GE21 QC8) and running the CI pipeline for the image building and pushing to the dedicated container registry:
 
 - [ ] [gemsw (with ME0 code)](https://gitlab.cern.ch/rrabadan/gemsw)
 
-- [ ] [image with ME0 code](https://gitlab.cern.ch/rrabadan/gemsw/container_registry/16459)
+- [ ] [image with ME0 code](https://gitlab.cern.ch/rrabadan/gemsw/container_registry/)
 
 ## docker-compose
 
@@ -57,15 +57,17 @@ Orchestration is done using docker-compose
 
 `docker-compose.yml` defines three services
 
-- `cvmfs`: First, a container, the `cvmfs-automounter` is started that mounts CVMFS, and then this container provides the CVMFS mount to other containers.
+- `cvmfs`: First, a container, the `cvmfs-automounter` is started that mounts CVMFS, and then this container provides the CVMFS mount to the proccesor container.
 
-- `gui`: It builds and run the image defined in `dqmgui/Dockerfile`. It creates a docker volume named `dqmdata` where all the uploades histograms will be stored.
+- `gui`: It builds and run the image defined in `dqmgui/Dockerfile`. It creates a docker volume named `dqmdata` where all the uploaded histograms will be stored.
 
-- `processor`: IT is the service that runs the CMSSW job that will produce and fille the histograms. Ideally there will be one container per run. A bind volume where the raw data will appera is mounted into the container to have acces to the data inside the container.
+- `processor`: It is the service that runs the CMSSW job that produces and fills the histograms. Ideally there will be one container per run. A data source folder (where the raw data is put) is mounted into the container to have acces to the raw data inside the container.
 
 ## Installing and running the DQM
 
 Docker needs to be installed, check official Docker documentation for the installation instructions.
+
+- [ ] [Install Docker Engine](https://docs.docker.com/engine/install/)
 
 To install and run the GUI
 
@@ -75,7 +77,7 @@ cd gemdqm-dev
 docker compose up -d cvmfs gui
 ```
 
-The GUI should be reacheable at `http://localhost:8070/dqm/online-dev/`
+The GUI should be accesible at `http://localhost:8070/dqm/online-dev/`
 
 To start a processor service:
 
