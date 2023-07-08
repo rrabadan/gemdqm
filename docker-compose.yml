@@ -15,7 +15,7 @@ services:
   gui:
     #image: "gitlab-registry.cern.ch/cms-cloud/cmssw-docker/cc7-cvmfs"
     build: ./dqmgui
-    image: "gitlab-registry.cern.ch/rrabadan/gemdqm-dev/dqmgui:me0stack"
+    image: "gitlab-registry.cern.ch/rrabadan/gemdqm-dev/dqmgui:ge21qc8"
     environment:
       - DQMDATA=${DQMDATA} 
     stdin_open: true
@@ -26,7 +26,7 @@ services:
     network_mode: host
     
   processor:
-    image: "gitlab-registry.cern.ch/rrabadan/gemsw/me0stack:${TAG}"
+    image: "gitlab-registry.cern.ch/rrabadan/gemsw/ge21qc8:${TAG}"
     user: "0"
     depends_on:
       - cvmfs

@@ -16,9 +16,11 @@
 # DQM workspaces:
 server.workspace('DQMQuality', 0, 'Summaries', 'Summary')
 
-server.workspace('DQMContent', 1, 'GEM', 'ME0', '^ME0/', '',
-                 'ME0/Layouts/00 Occupancy GE0 Ch1',
-                 'ME0/Layouts/01 Occupancy GE0 Ch2',
-                 'ME0/Layouts/02 Occupancy GE0 Ch3',
-                 'ME0/Layouts/03 Occupancy GE0 Ch4',
+server.workspace('DQMContent', 1, 'GEM', 'GE21QC8', '^GE21QC8/', '',
+                 'GE21QC8/Layouts/00 AMC Status',
+                 'GE21QC8/Layouts/01 OptoHybrid Status',
+                 'GE21QC8/Layouts/02 Digi Occupancy 1',
+                 'GE21QC8/Layouts/03 Digi Occupancy 2',
+                 'GE21QC8/Layouts/04 RecHit Occupancy 1',
+                 'GE21QC8/Layouts/05 RecHit Occupancy 2"
                 )

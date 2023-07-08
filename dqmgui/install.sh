@@ -25,7 +25,7 @@ echo $PWD
 
 rm /code/testGui/deployment/dqmgui/workspaces-online.py
 cp -v /code/python/workspaces-online.py /code/testGui/deployment/dqmgui
-cp -v /code/python/gemtestbeam-layouts.py /code/testGui/deployment/dqmgui/layouts
+cp -v /code/python/ge21qc8-layouts.py /code/testGui/deployment/dqmgui/layouts
 
 rm /code/testGui/deployment/dqmgui/style/*
 cp -v /code/style/GEMTestBeamRenderPlugin.cc /code/testGui/deployment/dqmgui/style
