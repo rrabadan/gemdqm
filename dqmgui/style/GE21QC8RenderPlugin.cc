@@ -11,19 +11,19 @@
 
 //----------------------------------------------------------------------------------------------------
 
-class GEMTestBeamRenderPlugin : public DQMRenderPlugin
+class GE21QC8RenderPlugin : public DQMRenderPlugin
 {
 
 public:
   int nInitColorStatus;
   
-  GEMTestBeamRenderPlugin() : DQMRenderPlugin() {
+  GE21QC8RenderPlugin() : DQMRenderPlugin() {
     nInitColorStatus = -1;
   };
   
   virtual bool applies(const VisDQMObject &o, const VisDQMImgInfo &) override
   {
-    if ((o.name.find( "ME0/" ) != std::string::npos))
+    if ((o.name.find( "GE21QC8/" ) != std::string::npos))
       return true;
     return false;
   }
@@ -118,4 +118,4 @@ private:
 };
 
 //----------------------------------------------------------------------------------------------------
-static GEMTestBeamRenderPlugin instance;
+static GE21QC8RenderPlugin instance;

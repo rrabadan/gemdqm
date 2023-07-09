@@ -22,5 +22,5 @@ server.workspace('DQMContent', 1, 'GEM', 'GE21QC8', '^GE21QC8/', '',
                  'GE21QC8/Layouts/02 Digi Occupancy 1',
                  'GE21QC8/Layouts/03 Digi Occupancy 2',
                  'GE21QC8/Layouts/04 RecHit Occupancy 1',
-                 'GE21QC8/Layouts/05 RecHit Occupancy 2"
+                 'GE21QC8/Layouts/05 RecHit Occupancy 2'
                 )
