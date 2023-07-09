@@ -59,9 +59,13 @@ Orchestration is done using docker-compose
 
 - `cvmfs`: First, a container, the `cvmfs-automounter` is started that mounts CVMFS, and then this container provides the CVMFS mount to the proccesor container.
 
-- `gui`: It builds and run the image defined in `dqmgui/Dockerfile`. It creates a docker volume named `dqmdata` where all the uploaded histograms will be stored.
+- `gui`: It builds and run the image defined in `dqmgui/Dockerfile`. A docker volume named `idxgui` is linked to the GUI's database (also called the index) where new root files (containing histograms) are uploaded. 
 
 - `processor`: It is the service that runs the CMSSW job that produces and fills the histograms. Ideally there will be one container per run. A data source folder (where the raw data is put) is mounted into the container to have acces to the raw data inside the container.
+
+Another docker volume common to `gui` and `process` services is used to temporarely store the root files produced by the dqm client before uploading it to the index's GUI.
+
+`.env` file defines the names and paths of the volumes. 
 
 ## Installing and running the DQM
 
@@ -84,3 +88,13 @@ To start a processor service:
 ```
 docker compose run -i --rm processor
 ```
+
+Inside the container
+
+```
+cmsRun gemsw/DQM/python/ge21qc8_dqmclient_cfg.py inputFiles=file:/path/to/fed1/rawfile,file:/path/to/fed2/rawfile runNumber=<run> updir=$DQMDATA 
+```
+
+After processing is done, the new rootfile can be uploaded to the index's GUI by running
+
+`docker compose exec gui visDQMUpload http://<your_hostname>.cern.ch:8070/dqm/online-dev $DQMDATA/upload/FILENAME.root`
