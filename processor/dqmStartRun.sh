@@ -5,11 +5,11 @@ Help()
     # Display Help
     echo "Start DQM process"
     echo
-    echo "Syntax: dqmStartRun [-h] [-n RUN] [-s STREAMLABEL]"
+    echo "Syntax: dqmStartRun [-h] [-n RUN] [-s SECONDARYFILE]"
     echo "options:"
     echo "h     Print this Help."
     echo "n     run Number."
-    echo "s     streamLabel."
+    echo "s     has secondaty file."
     echo
 }
 
@@ -25,7 +25,7 @@ while getopts ":hn:s:" option; do
     case $option in
         h) Help; exit;;
         n) RUN=$OPTARG;;
-        s) LABEL=$OPTARG;;
+        s) SECFILE=$OPTARG;;
        \?) echo "Error: Invalid option"; exit;;
     esac
 done
@@ -37,4 +37,4 @@ if [ ! "$RUN" ] || [ ! "$LABEL" ]; then
 fi
 
 setenv
-cmsRun gemsw/Validation/python/me0_dqm_client_cfg.py runNumber=$RUN streamLabel=$LABEL runInputDir=$RAWDATA updir=$DQMDATA 
+cmsRun gemsw/DQM/python/ge21qc8_dqmclient_cfg.py runNumber=$RUN secFile=$SECFILE runInputDir=$RAWDATA updir=$DQMDATA

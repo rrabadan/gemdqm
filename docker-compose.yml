@@ -49,7 +49,7 @@ services:
         source: ./processor
         target: /home/cmsusr/scripts
       - type: bind
-        source: ${RAWDATAHOST}
+        source: ${RAWDATA}
         target: ${RAWDATA}
         bind:
           propagation: rslave
