@@ -50,6 +50,6 @@ GE21QC8Layout(dqmitems, '05 RecHit Occupancy 2',
 )
 
 
-GE21QC8Layout(dqmitems, '06 track_chi2',
+GE21QC8Layout(dqmitems, '06 track chi2',
     [{'path': 'GE21QC8/QC8Track/track_chi2', 'description': 'Normalized Track Chi2'}]
 )

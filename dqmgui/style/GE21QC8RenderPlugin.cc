@@ -93,6 +93,10 @@ private:
 
     obj->SetOption("colz");
 
+    if ((o.name.find( "GE21QC8/DAQStatus/AMCStatus/EventBased/" ) != std::string::npos)) {
+      drawEventBased(obj);
+    }
+
     gPad->SetGridx();
     gPad->SetGridy();
   }
@@ -113,6 +117,19 @@ private:
       
     c->SetGridx();
     c->SetGridy();
+  }
+  
+  void drawEventBased(TH2F *h2Curr)
+  {
+    int nNbinsX = h2Curr->GetNbinsX();
+    int nNbinsXActual = 0;
+    
+    for (int i = 1; i <= nNbinsX; i++) {
+      nNbinsXActual = i;
+      if (h2Curr->GetBinContent(nNbinsXActual, 0) <= 0)
+        break;
+    }
+    h2Curr->GetXaxis()->SetRange(1, nNbinsXActual);
   }
 
 };
