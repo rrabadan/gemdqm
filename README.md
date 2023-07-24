@@ -47,9 +47,9 @@ Based on the code from the official GEM DPG repository
 
 For now a private gitlab repository is used to push the GEM DQM-specific changes (e.g ME0stack, GE21 QC8) and running the CI pipeline for the image building and pushing to the dedicated container registry:
 
-- [ ] [gemsw (with ME0 code)](https://gitlab.cern.ch/rrabadan/gemsw)
+- [ ] [gemsw (gitlab mirror)](https://gitlab.cern.ch/rrabadan/gemsw)
 
-- [ ] [image with ME0 code](https://gitlab.cern.ch/rrabadan/gemsw/container_registry/)
+- [ ] [images](https://gitlab.cern.ch/rrabadan/gemsw/container_registry/)
 
 ## docker-compose
 

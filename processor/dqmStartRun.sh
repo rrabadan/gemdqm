@@ -26,6 +26,7 @@ while getopts ":hn:s:" option; do
         h) Help; exit;;
         n) RUN=$OPTARG;;
         s) SECFILE=$OPTARG;;
+	m) EVENTS=$OPTARG;;
        \?) echo "Error: Invalid option"; exit;;
     esac
 done
@@ -37,4 +38,4 @@ if [ ! "$RUN" ] || [ ! "$LABEL" ]; then
 fi
 
 setenv
-cmsRun gemsw/DQM/python/ge21qc8_dqmclient_cfg.py runNumber=$RUN secFile=$SECFILE runInputDir=$RAWDATA updir=$DQMDATA
+cmsRun gemsw/DQM/python/ge21qc8_dqmclient_cfg.py runNumber=$RUN secFile=$SECFILE minEventsPerFile=$EVENTS runInputDir=$RAWDATA updir=$DQMDATA
