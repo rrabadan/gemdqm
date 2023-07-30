@@ -19,37 +19,32 @@ GE21QC8Layout(dqmitems, '01 OptoHybrid Status',
 
 GE21QC8Layout(dqmitems, '02 Digi Occupancy 1',
     [
-      {'path': 'GE21QC8/Digi/digi_occ_ch1', 'description': 'Digi Occupancy Chamber 1'},
+      {'path': 'GE21QC8/Digi/digi_occ_ch2', 'description': 'Digi Occupancy Chamber 2'},
       {'path': 'GE21QC8/Digi/digi_occ_ch3', 'description': 'Digi Occupancy Chamber 3'},
-      {'path': 'GE21QC8/Digi/digi_occ_ch5', 'description': 'Digi Occupancy Chamber 5'},
+      {'path': 'GE21QC8/Digi/digi_occ_ch4', 'description': 'Digi Occupancy Chamber 4'},
     ]
 )
 
 GE21QC8Layout(dqmitems, '03 Digi Occupancy 2',
     [
+      {'path': 'GE21QC8/Digi/digi_occ_ch5', 'description': 'Digi Occupancy Chamber 5'},
+      {'path': 'GE21QC8/Digi/digi_occ_ch6', 'description': 'Digi Occupancy Chamber 6'},
       {'path': 'GE21QC8/Digi/digi_occ_ch7', 'description': 'Digi Occupancy Chamber 7'},
-      {'path': 'GE21QC8/Digi/digi_occ_ch9', 'description': 'Digi Occupancy Chamber 9'},
-      {'path': 'GE21QC8/Digi/digi_occ_ch11', 'description': 'Digi Occupancy Chamber 11'},
     ]
 )
 
 GE21QC8Layout(dqmitems, '04 RecHit Occupancy 1',
     [
-      {'path': 'GE21QC8/RecHit/rechit_occ_ch1', 'description': 'RecHit Occupancy Chamber 1'},
+      {'path': 'GE21QC8/RecHit/rechit_occ_ch2', 'description': 'RecHit Occupancy Chamber 2'},
       {'path': 'GE21QC8/RecHit/rechit_occ_ch3', 'description': 'RecHit Occupancy Chamber 3'},
-      {'path': 'GE21QC8/RecHit/rechit_occ_ch5', 'description': 'RecHit Occupancy Chamber 5'},
+      {'path': 'GE21QC8/RecHit/rechit_occ_ch4', 'description': 'RecHit Occupancy Chamber 4'},
     ]
 )
 
 GE21QC8Layout(dqmitems, '05 RecHit Occupancy 2',
     [
+      {'path': 'GE21QC8/RecHit/rechit_occ_ch5', 'description': 'RecHit Occupancy Chamber 5'},
+      {'path': 'GE21QC8/RecHit/rechit_occ_ch6', 'description': 'RecHit Occupancy Chamber 6'},
       {'path': 'GE21QC8/RecHit/rechit_occ_ch7', 'description': 'RecHit Occupancy Chamber 7'},
-      {'path': 'GE21QC8/RecHit/rechit_occ_ch9', 'description': 'RecHit Occupancy Chamber 9'},
-      {'path': 'GE21QC8/RecHit/rechit_occ_ch11', 'description': 'RecHit Occupancy Chamber 11'},
     ]
-)
-
-
-GE21QC8Layout(dqmitems, '06 track chi2',
-    [{'path': 'GE21QC8/QC8Track/track_chi2', 'description': 'Normalized Track Chi2'}]
 )

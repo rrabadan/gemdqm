@@ -95,6 +95,12 @@ Inside the container
 cmsRun gemsw/DQM/python/ge21qc8_dqmclient_cfg.py inputFiles=file:/path/to/fed1/rawfile,file:/path/to/fed2/rawfile runNumber=<run> updir=$DQMDATA 
 ```
 
+or 
+
+```
+docker compose run --rm -d bash -c "./scripts/dqmStartRun.sh runNunmber minEventsPerFile"
+```
+
 After processing is done, the new rootfile can be uploaded to the index's GUI by running
 
-`docker compose exec gui visDQMUpload http://<your_hostname>.cern.ch:8070/dqm/online-dev $DQMDATA/upload/FILENAME.root`
+`docker compose exec gui bash -c "source /code/testGui/current/apps/dqmgui/128/etc/profile.d/env.sh && visDQMUpload $DQMDATA/upload/FILENAME.root`
